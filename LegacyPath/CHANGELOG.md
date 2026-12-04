@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 — 2026-12-04
+
+- New: dungeon reminder. Entering a dungeon you still need for a Spelunker challenge prints one chat line, such as "Shadowfang Keep counts toward Novice Spelunker: defeat the final boss." Turn it off in Settings.
+- Fixed: the minimap button's icon sat off-centre in its ring.
+- Fixed: tab names were cut short ("Challen...").
+- "1 more level" instead of "1 more levels".
+
 ## 1.0.0 — 2026-11-26
 
 First full release.

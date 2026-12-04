@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: LegacyPath
 ## Notes: What should I do next to advance my Legacy? Ranks your Legacy Challenges, keeps a plan and shows it under the quest tracker.
-## Version: 1.0.0
+## Version: 1.1.0
 ## Author: Michael Spencer
 ## X-License: MIT
 ## X-Curse-Project-ID: 1820745

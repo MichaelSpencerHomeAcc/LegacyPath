@@ -71,6 +71,7 @@ Legacy Forever's source was read only to learn which API calls expose Legacy dat
 
 ## Not verified
 
+- Dungeon reminder: Spelunker criteria are named after dungeons ("Scarlet Monastery: Graveyard", "Ragefire Chasm or Hall of Thanes"). LegacyPath compares them with `GetInstanceInfo()`'s name, allowing for wings, Lower/Upper Blackrock Spire and Sunken Temple. The names the client reports inside each dungeon have not been checked.
 - The addon running in the client (see README "Testing status").
 - Whether PvP rank, reputation, raid and adventure criteria are also account-wide; LegacyPath makes no claim about them.
 - Whether criteria quantities are ever secret values; the adapter treats a secret as "no data".

@@ -60,6 +60,13 @@ function API.Player()
 	}
 end
 
+-- The name of the dungeon the player is in, or nil outside one.
+function API.Instance()
+	local name, kind = call(G.GetInstanceInfo)
+	name = plain(name)
+	return plain(kind) == "party" and type(name) == "string" and name ~= "" and name or nil
+end
+
 -- One Legacy Challenge as the client reports it, or nil.
 -- Completion and criteria are account-wide. The API's "earned by this character" value is not
 -- used: level 1 alts report it for challenges only another character can have earned.

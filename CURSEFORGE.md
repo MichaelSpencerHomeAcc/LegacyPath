@@ -29,6 +29,7 @@ LegacyPath reads your 65 Legacy Challenges from the game, ranks the unfinished o
 - **Plan** — the challenges you pinned, in your own order, with notes. A chat message tells you when one completes.
 - **Quest tracker** — your pinned challenges and their progress, right under the quest tracker. Docks under Questie's tracker too.
 - **Unspent points reminder** — a bubble by the Legacy button on the micro menu when a character has Legacy Points to spend.
+- **Dungeon reminder** — a chat line when you enter a dungeon you still need for a Spelunker challenge.
 - **Characters** — level, professions and unspent points for each character you log in with, clearly dated, and which of your characters is closest to each class and profession challenge.
 - A window in the game's own classic style: movable, resizable and scalable. Optional minimap button, addon compartment entry, and a short line on Legacy Challenge achievement tooltips.
 

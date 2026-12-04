@@ -30,7 +30,8 @@ function R.Remaining(s)
 		end
 		return ("%d of %d left: %s%s"):format(#left, #crit, table.concat(left, ", ", 1, math.min(3, #left)), #left > 3 and ", ..." or "")
 	elseif s.source == "derived" then
-		return ("%d more levels (%d / %d)%s"):format(s.o.level - s.closest.value, s.closest.value, s.o.level, tag(s))
+		local left = s.o.level - s.closest.value
+		return ("%d more level%s (%d / %d)%s"):format(left, left == 1 and "" or "s", s.closest.value, s.o.level, tag(s))
 	end
 	return s.desc or ""
 end
@@ -72,6 +73,30 @@ function R.Steps(s, max)
 		out[1] = s.desc or s.o.req
 	end
 	return out, 0
+end
+
+-- Dungeon names compared without case, spaces, punctuation or a leading "The".
+local function norm(text)
+	return (text:lower():gsub("^the ", ""):gsub("[^%w]", ""))
+end
+local ALIAS = { sunkentemple = "templeofatalhakkar" } -- the instance's name, the challenge's
+
+-- Unfinished dungeon steps the instance `name` covers: the dungeon itself, one of its wings
+-- ("Stratholme: Live") or one of its parts ("Lower Blackrock Spire"). { { s, text } }
+function R.Dungeon(name)
+	local here, out = norm(name), {}
+	here = ALIAS[here] or here
+	for _, s in ipairs(ns.Progress.list) do
+		for _, c in ipairs(s.o.minLevel and not s.done and s.criteria or {}) do
+			for alt in (c.text .. " or "):gmatch("(.-) or ") do
+				if not c.done and #here >= 4 and norm(alt):find(here, 1, true) then
+					out[#out + 1] = { s = s, text = c.text }
+					break
+				end
+			end
+		end
+	end
+	return out
 end
 
 -- ctx: { player, states, prefs = { hideCats } }. Returns nil when not recommendable.

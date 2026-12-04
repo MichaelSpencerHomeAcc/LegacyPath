@@ -307,6 +307,7 @@ do
 	eq(R.Steps(st[62029])[1], "204/225 Tailoring Skill (Main)", "on an alt, the tracker names the tailor")
 	eq(R.Steps(st[62011])[1], "Level 56/60 (Main)", "and the closest Warlock")
 	eq(R.Remaining(st[62011]), "4 more levels (56 / 60) (Main)", "remaining names them too")
+	eq(R.Remaining({ criteria = {}, source = "derived", o = { level = 60 }, closest = { value = 59, here = true } }), "1 more level (59 / 60)", "one level, singular")
 	eq(by[62029].achievable, false, "the alt is not told it can work on it")
 	check(by[62029].why:find("closest: Main, Tailoring 204 when last seen", 1, true), "reason names character and skill")
 	check(by[62011].why:find("closest: Main, level 56 when last seen", 1, true), "reason names character and level")
@@ -383,6 +384,40 @@ do
 	world.player = { name = "Bob", realm = "", class = "ROGUE", className = "Rogue", level = 1, profs = {} }
 	ns.Progress.Refresh()
 	eq(ns.Recommend.Steps(ns.Progress.states[61994])[1], "Level 20/25 (Kat Astrofen)", "the tracker shows first and last name")
+end
+
+-- Dungeon reminder: which unfinished steps a dungeon covers ---------------------
+do
+	local function steps(...)
+		local list = {}
+		for i, t in ipairs({ ... }) do list[i] = { text = t[1], done = t[2] == true, q = 0, req = 1 } end
+		return list
+	end
+	local ns = fresh({ challenges = {
+		[62031] = { criteria = steps({ "Ragefire Chasm or Hall of Thanes" }, { "The Deadmines", true }, { "Shadowfang Keep" }) },
+		[62032] = { criteria = steps({ "Scarlet Monastery: Graveyard" }, { "Scarlet Monastery: Library", true }, { "Scarlet Monastery: Armory" }) },
+		[62033] = { criteria = steps({ "Lower Blackrock Spire" }, { "Upper Blackrock Spire" }, { "The Temple of Atal'Hakkar" }, { "Stratholme: Live" }) },
+	} })
+	ns.Progress.Refresh()
+	local function names(found)
+		local t = {}
+		for i, f in ipairs(found) do t[i] = f.text end
+		return table.concat(t, "|")
+	end
+	local D = ns.Recommend.Dungeon
+	eq(names(D("Shadowfang Keep")), "Shadowfang Keep", "dungeon: exact name")
+	eq(names(D("Hall of Thanes")), "Ragefire Chasm or Hall of Thanes", "dungeon: either of two")
+	eq(names(D("Deadmines")), "", "dungeon: already done, nothing to say")
+	eq(names(D("Scarlet Monastery")), "Scarlet Monastery: Graveyard|Scarlet Monastery: Armory", "dungeon: the wings still needed")
+	eq(names(D("Scarlet Monastery: Armory")), "Scarlet Monastery: Armory", "dungeon: one wing")
+	eq(names(D("Blackrock Spire")), "Lower Blackrock Spire|Upper Blackrock Spire", "dungeon: both parts")
+	eq(names(D("Sunken Temple")), "The Temple of Atal'Hakkar", "dungeon: the old name")
+	eq(names(D("Stratholme")), "Stratholme: Live", "dungeon: Stratholme")
+	eq(names(D("Ragefire Chasm")), "Ragefire Chasm or Hall of Thanes", "dungeon: the other of two")
+	eq(names(D("Ironforge")), "", "not a dungeon in any challenge")
+	eq(#D("Hyjal Summit"), 0, "raids are not Spelunker steps")
+	ns.Progress.states[62031].done = true
+	eq(#D("Shadowfang Keep"), 0, "a finished challenge says nothing")
 end
 
 -- Real adapter: profession skills ----------------------------------------------------------

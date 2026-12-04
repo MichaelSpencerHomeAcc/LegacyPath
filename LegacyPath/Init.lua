@@ -2,7 +2,24 @@
 local ADDON, ns = ...
 
 local frame = CreateFrame("Frame")
-local queued, deferred
+local queued, deferred, dungeon
+
+-- One chat line on entering a dungeon that still counts toward a Spelunker challenge.
+local function DungeonReminder()
+	local name = ns.API.Instance()
+	if name == dungeon then return end
+	dungeon = name
+	if not (name and ns.db.settings.dungeons) then return end
+	local by, order = {}, {}
+	for _, step in ipairs(ns.Recommend.Dungeon(name)) do
+		local s = step.s
+		if not by[s] then by[s], order[#order + 1] = {}, s end
+		table.insert(by[s], step.text)
+	end
+	for _, s in ipairs(order) do
+		ns.Print(("%s counts toward %s: defeat the final boss."):format(table.concat(by[s], ", "), s.name))
+	end
+end
 
 local function Refresh()
 	queued = false
@@ -10,6 +27,7 @@ local function Refresh()
 		deferred = true -- wait for PLAYER_REGEN_ENABLED
 	elseif ns.db then
 		ns.Progress.Refresh()
+		DungeonReminder()
 	end
 end
 
@@ -39,7 +57,7 @@ frame:SetScript("OnEvent", function(_, event, arg)
 	end
 end)
 for _, event in ipairs({ "ADDON_LOADED", "PLAYER_ENTERING_WORLD", "PLAYER_REGEN_ENABLED", "PLAYER_LEVEL_UP",
-	"ACHIEVEMENT_EARNED", "CRITERIA_UPDATE", "RECEIVED_ACHIEVEMENT_LIST",
+	"ACHIEVEMENT_EARNED", "CRITERIA_UPDATE", "RECEIVED_ACHIEVEMENT_LIST", "ZONE_CHANGED_NEW_AREA",
 	"SKILL_LINES_CHANGED", "TRAIT_CONFIG_UPDATED", "TRAIT_TREE_CURRENCY_INFO_UPDATED" }) do -- trait events: points spent or refunded
 	pcall(frame.RegisterEvent, frame, event) -- an event this client lacks is skipped, not an error
 end

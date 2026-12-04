@@ -14,7 +14,7 @@ local FLAT = "Interface\\Buttons\\WHITE8X8"
 local CARD = { bgFile = FLAT, edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border", edgeSize = 12, insets = { left = 2, right = 2, top = 2, bottom = 2 } }
 local TICK, STAR = "|TInterface\\RaidFrame\\ReadyCheck-Ready:12|t", "|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_1:12|t "
 local frame, inset, scroll, content, search, status
-local rows, side = {}, {}
+local rows, side, tabs = {}, {}, {}
 
 local function ShowTip(owner, lines)
 	if not lines then return end
@@ -273,6 +273,7 @@ local function Build()
 	for i, tab in ipairs(UI.tabs) do
 		local b = CreateFrame("Button", "LegacyPathFrameTab" .. i, frame, "PanelTabButtonTemplate")
 		b:SetText(tab.label)
+		tabs[i] = b
 		if i == 1 then b:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", 12, 2) end -- PanelTemplates chains the rest
 		b:SetScript("OnClick", function() UI.Show(tab.key) end)
 	end
@@ -320,6 +321,7 @@ function UI.Show(tab, cat)
 	if not frame then Build() end
 	UI.tab, UI.cat = tab or UI.tab, cat or UI.cat
 	PanelTemplates_SetTab(frame, (CurrentTab()))
+	for _, b in ipairs(tabs) do PanelTemplates_TabResize(b, 0) end -- fit the labels; their first size came before the text
 	frame:Show()
 	scroll:SetVerticalScroll(0)
 	if tab then search:SetText("") end

@@ -232,7 +232,8 @@ UI.views.settings = function()
 	end
 	local rows = {
 		toggle("Completion messages", "Print a chat line when a Legacy Challenge completes.", "notify"),
-		toggle("Unspent points reminder", "A bubble by the Legacy button if this character has points to spend: at every login, and when you earn more.", "unspent"),
+		toggle("Unspent points reminder", "A bubble by the Legacy button at login when this character has points to spend.", "unspent"),
+		toggle("Dungeon reminder", "A chat line when you enter a dungeon you still need for a Spelunker challenge.", "dungeons"),
 		toggle("Minimap button", "Show the LegacyPath button on the minimap.", "minimap"),
 		toggle("Tooltip line", "Add a LegacyPath line to Legacy Challenge achievement tooltips.", "tooltip"),
 		toggle("Hide completed challenges", "Leave them out of lists. The class and profession grids always show them.", "hideDone"),

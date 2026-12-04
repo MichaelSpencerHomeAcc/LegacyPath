@@ -34,7 +34,7 @@ CreateFrame = function(_, _, _, template)
 	return w
 end
 local selectedTab
-PanelTemplates_SetNumTabs, PanelTemplates_SetTab = function() end, function(_, i) selectedTab = i end
+PanelTemplates_SetNumTabs, PanelTemplates_TabResize, PanelTemplates_SetTab = function() end, function() end, function(_, i) selectedTab = i end
 UIParent, Minimap, GameTooltip, GameFontNormal, GameFontHighlight = widget(), widget(), widget(), widget(), widget()
 UISpecialFrames, StaticPopupDialogs, SlashCmdList = {}, {}, {}
 tinsert, date, time = table.insert, os.date, os.time
@@ -69,9 +69,10 @@ for line in io.lines(ROOT .. "LegacyPath.toc") do
 end
 
 -- A fake game: one finished challenge, one in progress, one with several criteria.
-local world = { [62009] = { done = true, mine = true, date = 20261109 }, [62018] = { q = 135, req = 150 }, [62034] = { n = 13 } }
+local world = { [62009] = { done = true, mine = true, date = 20261109 }, [62018] = { q = 135, req = 150 }, [62034] = { n = 13 }, [62031] = { n = 3 } }
+local instance
 ns.API = {
-	Available = function() return true end, Now = os.time, Discover = function() return {} end,
+	Available = function() return true end, Now = os.time, Discover = function() return {} end, Instance = function() return instance end,
 	Points = function() return { available = 2, cap = 16 } end,
 	Player = function() return { name = "Main", realm = "Realm", class = "WARLOCK", className = "Warlock", level = 27 } end,
 	Challenge = function(id)
@@ -161,6 +162,23 @@ local before = printed
 for _, f in ipairs(frames) do run(f, "OnEvent", "ACHIEVEMENT_EARNED", 62018) end
 assert(printed == before + 1, "completion is announced once")
 LegacyPath_OnAddonCompartmentClick()
+
+-- Dungeon reminder: one line on entering a dungeon still needed, none on staying or for a done one.
+local function zone(name)
+	instance = name
+	for _, f in ipairs(frames) do run(f, "OnEvent", "ZONE_CHANGED_NEW_AREA") end
+end
+before = printed
+zone("Boss 3")
+assert(printed == before + 1, "entering a dungeon still needed prints one line")
+zone("Boss 3")
+zone("Boss 1")
+assert(printed == before + 1, "staying, or a finished dungeon, prints nothing")
+zone(nil)
+ns.db.settings.dungeons = false
+zone("Boss 3")
+assert(printed == before + 1, "turned off: silent")
+ns.db.settings.dungeons = true
 
 -- Quest tracker section: shows unfinished pinned challenges, collapses, undocks and re-docks.
 -- Unspent points bubble: chat line when it cannot show, bubble otherwise.

@@ -33,6 +33,7 @@ The window also opens from the minimap button and the addon compartment. Drag th
 - **Plan** — challenges you pinned, in your order (arrow buttons), each with an optional note. It updates as progress changes and tells you in chat when a pinned challenge completes.
 - **Quest tracker section** — your unfinished pinned challenges (3 by default) appear under the quest tracker (Questie's tracker if you use Questie) with their progress lines. Click one to open your plan, click the header to collapse it, drag the header to move it. Forever does not allow Blizzard's own tracking of Legacy challenges, so this is LegacyPath's own section styled to match.
 - **Characters** — every character LegacyPath has seen: level, professions, unspent points, and the challenges it is the closest character to. Challenge progress itself is account-wide. Log in to each character once so its professions are recorded. Other characters are **snapshots** from their last login, dated as such.
+- **Dungeon reminder** — entering a dungeon you still need for a Spelunker challenge prints one chat line saying which challenge it counts toward. Dungeons you have already done, on any character, say nothing.
 - **Settings** — completion messages, unspent points reminder, minimap button, tooltip line, hide completed, quest tracker section (on/off, docked, how many), window scale, and which categories to recommend from.
 
 ## How recommendations are ranked
@@ -91,3 +92,4 @@ Still to check in the game client:
 9. Hovering a Legacy Challenge achievement shows the LegacyPath tooltip line.
 10. Pinned challenges appear directly under the quest tracker and follow it as quests are added or removed. Dragging the header undocks it; the Settings toggle docks it again.
 11. With points to spend, every login shows one bubble pointing at the Legacy micro menu button (a `/reload` does not repeat it), which closes when dismissed or when the Legacy panel opens, and the Overview shows the count; it matches the Legacy panel's "Available points", and spending them clears it.
+12. Entering a dungeon still needed for a Spelunker challenge prints one line naming it (including Scarlet Monastery, Blackrock Spire, Stratholme, Dire Maul and Sunken Temple); a finished one prints nothing.
